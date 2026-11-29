@@ -244,12 +244,26 @@ input,select{font:inherit;color:var(--fg);background:var(--input);border:1px sol
 .tks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .tk{position:relative;border-radius:20px;padding:20px 20px 16px;min-width:0;overflow:hidden;background:linear-gradient(155deg,#18307a 0%,#0d1a47 55%,#0a1130 100%);border:1px solid rgba(245,192,74,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 42px color-mix(in srgb,var(--acc) 26%,transparent)}
 .tk.var{border-color:rgba(127,176,255,.7)}.tk-var{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:rgba(127,176,255,.18);color:#bcd4ff;font-size:11px;letter-spacing:.1em}
-.star-opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;margin:0 0 24px;padding:14px 18px;border:1px solid rgba(245,192,74,.4);border-radius:14px;background:rgba(255,255,255,.05)}
-.star-opts>b{font-family:var(--font-d);letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--gold)}
-.star-opts label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:#fff;font-size:14px}
-.star-opts input{width:18px;height:18px;flex:none;accent-color:#f5c04a;cursor:pointer}
-.star-opts small{font-weight:400;color:var(--muted);font-size:12.5px}
+.star-opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin:0 0 24px;padding:16px 18px;border:1px solid rgba(245,192,74,.4);border-radius:14px;background:rgba(255,255,255,.05)}
+.star-opts .so-t{flex-basis:100%;text-align:center;font-family:var(--font-d);letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--gold)}
+.star-opts .opt{flex:1 1 280px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04)}
+.star-opts label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:700;color:#fff;font-size:14px;min-width:0}
+.star-opts label span{min-width:0}
+.star-opts input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#f5c04a;cursor:pointer}
+.star-opts small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.wp{flex:none;display:inline-flex;flex-direction:column;align-items:center;padding:6px 14px;border-radius:14px;background:linear-gradient(135deg,#5b0fd6,#9b2dff);color:#fff;font-family:var(--font-d);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 0 20px rgba(139,43,255,.7)}
+.wp b{font-size:26px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.wp.best::after{content:"★ mayor peso";margin-top:2px;font-size:10px;letter-spacing:.08em;color:#ffe08a}
+.wsum{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#4a0bb8,#8a24f0);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 26px rgba(139,43,255,.55);color:#fff}
+.wsum-m small{display:block;font-family:var(--font-d);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#e9d8ff;margin:0}
+.wsum-m b{font-family:var(--font-d);font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.wsum-g{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#e9d8ff}
+.wsum-g i{font-style:normal;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.wsum-r{font-size:13px;color:#e9d8ff}.wsum-r b{color:#fff}
 .star-opts p{flex-basis:100%;margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+.tk-stats div.w{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;border-color:rgba(255,255,255,.3);background:linear-gradient(135deg,#5b0fd6,#9b2dff);box-shadow:0 0 16px rgba(139,43,255,.5)}
+.tk-stats div.w small{display:inline;color:#efe4ff}
+.tk-stats div.w b{color:#fff}
 .tk::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,243,196,.17) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 5s ease-in-out infinite;pointer-events:none}
 .tk-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 .tk-name{display:flex;align-items:center;gap:10px;min-width:0}
@@ -1033,17 +1047,20 @@ function starRun(g,skipN,prev,lo,hi){
     const labels=best.map(n=>hot.has(n)?'hot':(gapOf(d,n)>=avgGap*1.5?'due':'base'));
     const sum=best.reduce((a,b)=>a+b,0),ev=best.filter(x=>x%2===0).length,pr=best.filter(x=>d.prime[x]).length;
     const used=new Set(best.map(dec)).size;
-    return {nums:best,labels,sum,ev,pr,used,nDec,score:fitScore(d,best),from:lastRows.map(r=>r.c),tier:tierUsed,pb:best.map(n=>pB[n]),pup:best.map(n=>pUp[n]),p0,pbAvg:best.reduce((a,n)=>a+pB[n],0)/6,pupAvg:best.reduce((a,n)=>a+pUp[n],0)/6};
+    return {nums:best,w:best.reduce((a,n)=>a+comp[n],0),labels,sum,ev,pr,used,nDec,score:fitScore(d,best),from:lastRows.map(r=>r.c),tier:tierUsed,pb:best.map(n=>pB[n]),pup:best.map(n=>pUp[n]),p0,pbAvg:best.reduce((a,n)=>a+pB[n],0)/6,pupAvg:best.reduce((a,n)=>a+pUp[n],0)/6};
   });
 }
-function starPick(g){
-  const d=data(g),key=(STAR.rep?'1':'0')+(STAR.big?'1':'0')+(STAR.small?'1':'0');
+function starCalc(g,rp,big,small){
+  const d=data(g),key=(rp?'1':'0')+(big?'1':'0')+(small?'1':'0');
   d.starC=d.starC||{};if(d.starC[key])return d.starC[key];
   /* Las casillas son restricciones que se combinan: grandes = del 12 en adelante, chicos = del 1 al 37, las dos = del 12 al 37 */
-  const lo=STAR.big?STAR_BIG_MIN:1,hi=STAR.small?Math.min(STAR_SMALL_MAX,d.max):d.max;
+  const lo=big?STAR_BIG_MIN:1,hi=small?Math.min(STAR_SMALL_MAX,d.max):d.max;
   const rec=new Set();d.rows.slice(-STAR_SKIP).forEach(r=>r.n.forEach(x=>rec.add(x)));
-  return d.starC[key]=starRun(g,STAR.rep?STAR_SKIP:0,[],lo,hi).map(s=>Object.assign(s,{lo,hi,rep:s.nums.filter(n=>rec.has(n))}));
+  return d.starC[key]=starRun(g,rp?STAR_SKIP:0,[],lo,hi).map(s=>Object.assign(s,{lo,hi,rep:s.nums.filter(n=>rec.has(n))}));
 }
+function starPick(g){return starCalc(g,STAR.rep,STAR.big,STAR.small);}
+/* Peso = suma de la calificación estadística (Laplace + Bayes + tiempo sin salir) de los 6 números de cada boleto; aquí se suman los 3 boletos de cada sorteo y los 4 sorteos */
+function starWeight(rp,big,small){let tot=0;const por={};ORDER.forEach(g=>{por[g]=starCalc(g,rp,big,small).reduce((a,s)=>a+s.w,0);tot+=por[g];});return {tot,por};}
 function starHTML(){
   const sp=[[6,18,0],[14,70,.6],[24,30,1.2],[33,82,.3],[46,22,1.6],[58,76,.9],[68,16,.4],[78,64,1.4],[88,28,.7],[94,80,1.1],[10,52,1.8],[84,48,.2]];
   const lab={hot:['Caliente','l-hot'],due:['Rezagado','l-due'],base:['Base','l-base']};
@@ -1053,7 +1070,7 @@ function starHTML(){
     const inZ=s.sum>=d.p10&&s.sum<=d.p90;
     return '<article class="tk'+((STAR.big||STAR.small)?' var':'')+'" style="--acc:'+G.color+';--t:'+t+'"><div class="tk-top"><div class="tk-name"><span class="ico">'+ICONS[g]+'</span><h3>'+G.name+'</h3></div><span class="tk-no">Boleto '+(k+1)+((STAR.big||STAR.small)?' <span class="tk-var">'+s.lo+'–'+s.hi+'</span>':'')+' · Concurso #'+next+'</span></div>'
      +'<div class="tk-balls" aria-label="Números del boleto de '+G.name+': '+s.nums.join(', ')+'">'+balls+'</div><div class="tk-perf"></div>'
-     +'<div class="tk-stats"><div><small>Suma</small><b>'+s.sum+'</b></div><div><small>Pares / impares</small><b>'+s.ev+' / '+(6-s.ev)+'</b></div><div><small>Primos</small><b>'+s.pr+'</b></div><div><small>Decenas</small><b>'+s.used+' de '+s.nDec+'</b></div></div>'
+     +'<div class="tk-stats"><div><small>Suma</small><b>'+s.sum+'</b></div><div><small>Pares / impares</small><b>'+s.ev+' / '+(6-s.ev)+'</b></div><div><small>Primos</small><b>'+s.pr+'</b></div><div><small>Decenas</small><b>'+s.used+' de '+s.nDec+'</b></div><div class="w"><small>Peso del boleto</small><b>'+s.w.toFixed(2)+'</b></div></div>'
      +'<div class="tk-score"><span>Coincidencia</span><div class="tk-bar"><i style="width:'+Math.round(s.score)+'%"></i></div><b>'+Math.round(s.score)+'/100</b></div>'
      +'<p class="rnd-cap" style="margin-top:8px">Suma '+(inZ?'dentro':'fuera')+' de la zona caliente '+d.p10+'–'+d.p90+' · basado en '+fmt(d.N)+' sorteos</p>'
      +'<p class="rnd-cap" style="margin-top:4px">Laplace + Bayes: cada número tiene en promedio '+(s.pbAvg*100).toFixed(1)+'% de salir por sorteo (esperado '+(s.p0*100).toFixed(1)+'%) y '+Math.round(s.pupAvg*100)+'% de confianza de estar por encima de lo esperado</p>'
@@ -1063,10 +1080,18 @@ function starHTML(){
   };
   const tix=ORDER.map((g,t)=>{const L=starPick(g);return '<section class="tk-game"><h3 class="tk-gh">'+GAMES[g].name+' · '+L.length+' boletos</h3><div class="tks">'+L.map((s,k)=>card(g,t,k,s)).join('')+'</div></section>';}).join('');
   const chk=k=>STAR[k]?' checked':'';
-  const opts='<div class="star-opts" role="group" aria-label="Variantes de los boletos"><b>Variantes</b>'
-   +'<label><input type="checkbox" data-act="staropt" data-k="rep"'+chk('rep')+'> Regla de números repetidos <small>(no usar los de los últimos 3 sorteos; desmárcala para quitarla)</small></label>'
-   +'<label><input type="checkbox" data-act="staropt" data-k="big"'+chk('big')+'> Números grandes <small>(del '+STAR_BIG_MIN+' en adelante)</small></label>'
-   +'<label><input type="checkbox" data-act="staropt" data-k="small"'+chk('small')+'> Números chicos <small>(del 1 al '+STAR_SMALL_MAX+')</small></label>'
+  const f1=x=>x.toFixed(1),W0=starWeight(false,false,false),WS=starWeight(STAR.rep,STAR.big,STAR.small);
+  const WV={rep:starWeight(true,false,false),big:starWeight(false,true,false),small:starWeight(false,false,true)};
+  const mejor=['rep','big','small'].reduce((a,k)=>WV[k].tot>WV[a].tot?k:a,'rep');
+  const tip=w=>ORDER.map(g=>GAMES[g].name+' '+f1(w.por[g])).join(' · ');
+  const opt=(k,titulo,pista)=>'<div class="opt"><label><input type="checkbox" data-act="staropt" data-k="'+k+'"'+chk(k)+'><span>'+titulo+'<small>'+pista+'</small></span></label>'
+   +'<span class="wp'+(mejor===k?' best':'')+'" title="Peso usando solo esta variante: '+tip(WV[k])+'">Peso<b>'+f1(WV[k].tot)+'</b></span></div>';
+  const opts='<div class="star-opts" role="group" aria-label="Variantes de los boletos"><b class="so-t">Variantes</b>'
+   +opt('rep','Regla de números repetidos','No usar los de los últimos 3 sorteos; desmárcala para quitarla')
+   +opt('big','Números grandes','Del '+STAR_BIG_MIN+' en adelante')
+   +opt('small','Números chicos','Del 1 al '+STAR_SMALL_MAX)
+   +'<div class="wsum"><div class="wsum-m"><small>Peso de tu selección</small><b>'+f1(WS.tot)+'</b></div><div class="wsum-g">'+ORDER.map(g=>'<span>'+GAMES[g].name+' <i>'+f1(WS.por[g])+'</i></span>').join('')+'</div><div class="wsum-r">Sin ninguna variante: <b>'+f1(W0.tot)+'</b></div></div>'
+   +'<p>El peso de cada variante se calcula con esa variante sola. A mayor peso, los números de los boletos tienen mejor calificación estadística; compáralo con tu selección para elegir la que más te convenga.</p>'
    +'<p>Siempre son 3 boletos por sorteo. Puedes marcar una o varias casillas y combinarlas (grandes + chicos = del '+STAR_BIG_MIN+' al '+STAR_SMALL_MAX+'); cada vez que cambias una, los boletos se recalculan solo con las restricciones marcadas.</p></div>';
   return '<div class="star-h">'+sp.map(p=>'<i class="spk" style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+p[2]+'s"></i>').join('')
    +'<h2>Boletos estrella</h2><p>Tres boletos de 6 números por sorteo, distintos entre sí (comparten como máximo 3 números), armados con los números de mejor ajuste estadístico para el próximo concurso. Con el menú de variantes puedes quitar la regla de números repetidos y limitar los números a grandes (del 12 en adelante) o chicos (hasta el 37), solos o combinados: los boletos se recalculan con lo que marques (en azul cuando hay límite de rango). Se recalcula solo cuando se agregan sorteos nuevos.</p></div>'
@@ -1074,7 +1099,7 @@ function starHTML(){
    +'<div class="tk-games">'+tix+'</div>'
    +'<div class="star-foot"><div class="legend"><span><i style="background:#f5c04a"></i>Caliente: sale mucho en todo el histórico o en los últimos 100</span><span><i style="background:#7fb0ff"></i>Rezagado: lleva más de 1.5 veces su intervalo normal sin salir</span><span><i style="background:#93a0cf"></i>Base: completa el equilibrio</span></div>'
    +'<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="starcopyall">Copiar los '+ORDER.reduce((a,g)=>a+starPick(g).length,0)+' boletos</button></div>'
-   +'<details><summary>Cómo se eligen los números</summary><p class="note" style="margin-top:8px">Cada número recibe una calificación con tres partes. 1) Regla de Laplace: se estima la probabilidad de que salga en un sorteo como (veces que salió + 1) ÷ (sorteos + 2), así ningún número queda en cero ni se sobrevalora por pocos datos. 2) Regla de Bayes: esa estimación se toma como creencia previa y se actualiza con lo ocurrido en los últimos 100 sorteos, lo que da una probabilidad posterior (45% de la calificación) y la confianza de que el número esté por encima de lo esperado (30%). 3) Tiempo sin salir frente a su intervalo normal (25%). Las parejas también se suavizan con Laplace. De los 18 mejores se prueban todas las combinaciones y gana la mejor que cumpla estas reglas: suma dentro del 70% central de los sorteos pasados, de 2 a 4 pares, de 1 a 3 primos, máximo 2 por decena, al menos 4 decenas distintas (3 en Melate Retro) y a lo más una pareja de números consecutivos. Con la casilla "Regla de números repetidos" marcada (así empieza), un boleto no puede llevar ningún número que haya salido en los 3 sorteos más recientes del mismo juego (cuentan solo los 6 principales); si la desmarcas, se quita esa regla y los boletos pueden repetir números recientes (en cada uno se indica cuáles repite). Las variantes limitan qué números pueden entrar: "Números grandes" usa solo del 12 en adelante, "Números chicos" solo del 1 al 37 (se quitan del 38 en adelante) y, si marcas las dos, solo del 12 al 37. Los 3 boletos de cada sorteo se recalculan con exactamente las restricciones marcadas. Si con un rango reducido no alcanzan a cumplirse todas las reglas anteriores, se usa una versión más flexible (de 1 a 5 pares, de 0 a 4 primos, hasta 3 por decena, al menos 3 decenas y suma dentro del 80% central). Los boletos de cada sorteo son las mejores combinaciones que cumplen todo lo anterior, con la condición de que compartan como máximo 3 números entre sí. A igualdad, se prefieren las parejas que más han salido juntas.</p></details>'
+   +'<details><summary>Cómo se eligen los números</summary><p class="note" style="margin-top:8px">Cada número recibe una calificación con tres partes. 1) Regla de Laplace: se estima la probabilidad de que salga en un sorteo como (veces que salió + 1) ÷ (sorteos + 2), así ningún número queda en cero ni se sobrevalora por pocos datos. 2) Regla de Bayes: esa estimación se toma como creencia previa y se actualiza con lo ocurrido en los últimos 100 sorteos, lo que da una probabilidad posterior (45% de la calificación) y la confianza de que el número esté por encima de lo esperado (30%). 3) Tiempo sin salir frente a su intervalo normal (25%). Las parejas también se suavizan con Laplace. De los 18 mejores se prueban todas las combinaciones y gana la mejor que cumpla estas reglas: suma dentro del 70% central de los sorteos pasados, de 2 a 4 pares, de 1 a 3 primos, máximo 2 por decena, al menos 4 decenas distintas (3 en Melate Retro) y a lo más una pareja de números consecutivos. Con la casilla "Regla de números repetidos" marcada (así empieza), un boleto no puede llevar ningún número que haya salido en los 3 sorteos más recientes del mismo juego (cuentan solo los 6 principales); si la desmarcas, se quita esa regla y los boletos pueden repetir números recientes (en cada uno se indica cuáles repite). Las variantes limitan qué números pueden entrar: "Números grandes" usa solo del 12 en adelante, "Números chicos" solo del 1 al 37 (se quitan del 38 en adelante) y, si marcas las dos, solo del 12 al 37. Los 3 boletos de cada sorteo se recalculan con exactamente las restricciones marcadas. El Peso de un boleto es la suma de la calificación de sus 6 números (la misma que se usa para elegirlos); el del menú suma los 3 boletos de cada sorteo y los 4 sorteos, para comparar variantes. Si con un rango reducido no alcanzan a cumplirse todas las reglas anteriores, se usa una versión más flexible (de 1 a 5 pares, de 0 a 4 primos, hasta 3 por decena, al menos 3 decenas y suma dentro del 80% central). Los boletos de cada sorteo son las mejores combinaciones que cumplen todo lo anterior, con la condición de que compartan como máximo 3 números entre sí. A igualdad, se prefieren las parejas que más han salido juntas.</p></details>'
    +'<p class="note" style="text-align:center">Esto describe cómo se han comportado los sorteos pasados. Todas las combinaciones tienen la misma probabilidad de salir; el boleto no aumenta la posibilidad de ganar.</p></div>';
 }
 
