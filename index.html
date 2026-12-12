@@ -243,27 +243,7 @@ input,select{font:inherit;color:var(--fg);background:var(--input);border:1px sol
 .tk-gh{margin:0 0 12px;font-size:20px;color:var(--gold);letter-spacing:.02em}
 .tks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .tk{position:relative;border-radius:20px;padding:20px 20px 16px;min-width:0;overflow:hidden;background:linear-gradient(155deg,#18307a 0%,#0d1a47 55%,#0a1130 100%);border:1px solid rgba(245,192,74,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 42px color-mix(in srgb,var(--acc) 26%,transparent)}
-.tk.var{border-color:rgba(127,176,255,.7)}.tk-var{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:rgba(127,176,255,.18);color:#bcd4ff;font-size:11px;letter-spacing:.1em}
-.star-opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin:0 0 24px;padding:16px 18px;border:1px solid rgba(245,192,74,.4);border-radius:14px;background:rgba(255,255,255,.05)}
-.star-opts .so-t{flex-basis:100%;text-align:center;font-family:var(--font-d);letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--gold)}
-.star-opts .opt{flex:1 1 280px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04)}
-.star-opts label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:700;color:#fff;font-size:14px;min-width:0}
-.star-opts label span{min-width:0}
-.star-opts input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#f5c04a;cursor:pointer}
-.star-opts small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
-.wp{flex:none;display:inline-flex;flex-direction:column;align-items:center;padding:6px 14px;border-radius:14px;background:linear-gradient(135deg,#5b0fd6,#9b2dff);color:#fff;font-family:var(--font-d);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 0 20px rgba(139,43,255,.7)}
-.wp b{font-size:26px;letter-spacing:0;font-variant-numeric:tabular-nums}
-.wp.best::after{content:"★ mayor peso";margin-top:2px;font-size:10px;letter-spacing:.08em;color:#ffe08a}
-.wsum{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#4a0bb8,#8a24f0);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 26px rgba(139,43,255,.55);color:#fff}
-.wsum-m small{display:block;font-family:var(--font-d);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#e9d8ff;margin:0}
-.wsum-m b{font-family:var(--font-d);font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
-.wsum-g{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#e9d8ff}
-.wsum-g i{font-style:normal;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-.wsum-r{font-size:13px;color:#e9d8ff}.wsum-r b{color:#fff}
-.star-opts p{flex-basis:100%;margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
-.tk-stats div.w{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;border-color:rgba(255,255,255,.3);background:linear-gradient(135deg,#5b0fd6,#9b2dff);box-shadow:0 0 16px rgba(139,43,255,.5)}
-.tk-stats div.w small{display:inline;color:#efe4ff}
-.tk-stats div.w b{color:#fff}
+.tk.free{border-color:rgba(127,176,255,.7)}.tk-free{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:rgba(127,176,255,.18);color:#bcd4ff;font-size:11px;letter-spacing:.1em}
 .tk::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,243,196,.17) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 5s ease-in-out infinite;pointer-events:none}
 .tk-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 .tk-name{display:flex;align-items:center;gap:10px;min-width:0}
@@ -292,6 +272,11 @@ input,select{font:inherit;color:var(--fg);background:var(--input);border:1px sol
 @media (max-width:520px){.tk{padding:16px 14px}.tk-balls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;justify-items:center}.tk-b .ball{--s:54px}.tk-perf{margin-inline:-14px}.tk-name h3{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:520px){.row{grid-template-columns:20px auto 1fr auto;gap:8px}.hrow{grid-template-columns:34px repeat(10,1fr);gap:3px}.hc{font-size:12px;border-radius:5px}.sheet{padding:16px}.comp{grid-template-columns:90px 1fr 38px}}
+.per{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2)}
+.per select{width:auto;padding:6px 28px 6px 10px;font-size:13px;font-weight:600}
+.per small{color:var(--muted);white-space:nowrap}
+.sec-h .per{margin-left:auto}
+.per-wrap{display:flex;justify-content:center;margin-top:16px;position:relative}
 </style>
 
 </head>
@@ -415,11 +400,27 @@ function getCombos(d){
   const top=m=>[...m.values()].sort((x,y)=>y.count-x.count||y.last-x.last||cmpNums(x.nums,y.nums)).slice(0,10);
   return d.combos={2:top(m2),3:top(m3),4:top(m4)};
 }
-function gapOf(d,n){return d.last[n]<0?d.N:d.N-1-d.last[n];}
+function gapOf(d,n){const f=d.full||d;return f.last[n]<0?f.N:f.N-1-f.last[n];} /* el "hace X sorteos" siempre es el real, sin importar el periodo */
+/* Periodo de análisis: solo los sorteos del último año, 2 años, etc. (contados hacia atrás desde el último sorteo del juego) */
+function pdata(g,per){
+  const d=data(g);if(!per||per==='all')return d;
+  d.per=d.per||{};if(d.per[per])return d.per[per];
+  const last=d.rows[d.N-1].d,cut=(+last.slice(0,4)-per)+last.slice(4);
+  let rows=d.rows.filter(r=>r.d>cut);if(rows.length<10)rows=d.rows.slice(-10);
+  if(rows.length===d.N)return d.per[per]=d;
+  const v=build(g,rows);v.full=d;return d.per[per]=v;
+}
+function perTxt(n){return n===1?'el último año':'los últimos '+n+' años';}
+function perSel(key,g){
+  const yrs=x=>{const d=data(x);return (Date.parse(d.rows[d.N-1].d)-Date.parse(d.rows[0].d))/31557600000;};
+  const span=g?yrs(g):Math.max(...ORDER.map(yrs)),sel=ui.per[key],opts=[['all','Todo el histórico']];
+  for(const n of [1,2,3,4,5,6,7,8,9,10,15,20,25,30])if(n<span||n===sel)opts.push([n,n===1?'Último año':'Últimos '+n+' años']);
+  return '<label class="per"><span>Periodo</span><select data-per="'+key+'" aria-label="Periodo de análisis">'+opts.map(o=>'<option value="'+o[0]+'"'+(String(o[0])===String(sel)?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+(g?'<small>'+fmt(pdata(g,sel).N)+' sorteos</small>':'')+'</label>';
+}
 
 /* ---------- Estado de interfaz ---------- */
 let cur='melate';
-const ui={hotW:'all',coldMode:'least',heatW:50};
+const ui={hotW:'all',coldMode:'least',heatW:50,per:{top:'all',hot:'all',combos:'all',pat:'all',calc:'all',star:'all'}};
 const HL=new Set();
 let charts=[];
 
@@ -453,8 +454,8 @@ function topList(d,nums,title,sub){
    +'</div></div>';
 }
 function secTop(g){
-  const d=data(g),all=[...Array(d.max).keys()].map(i=>i+1);
-  return '<section class="sec"><div class="sec-h"><h2>Clasificación de números</h2></div><div class="grid g3">'
+  const d=pdata(g,ui.per.top),all=[...Array(d.max).keys()].map(i=>i+1);
+  return '<section class="sec"><div class="sec-h"><h2>Clasificación de números</h2>'+perSel('top',g)+'</div><div class="grid g3">'
    +topList(d,all.filter(n=>d.prime[n]),'Primos','Top 6 primos más frecuentes')
    +topList(d,all.filter(n=>n>1&&!d.prime[n]),'Compuestos','Top 6 compuestos más frecuentes')
    +topList(d,all,'Naturales','Top 6 números más calientes')
@@ -464,10 +465,10 @@ function segHTML(act,opts,sel){
   return '<div class="seg" role="group">'+opts.map(o=>'<button data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(String(o[0])===String(sel))+'">'+o[1]+'</button>').join('')+'</div>';
 }
 function secHotCold(g){
-  const d=data(g),W=ui.hotW,wf=winFreq(d,W);
+  const d=pdata(g,ui.per.hot),W=ui.hotW,wf=winFreq(d,W);
   const list=[...Array(d.max).keys()].map(i=>i+1).map(n=>({n,c:wf.freq[n],gap:gapOf(d,n)}));
   const hot=list.slice().sort((a,b)=>b.c-a.c||a.gap-b.gap).slice(0,10);
-  const winTxt=W==='all'?'en todo el histórico':'en los últimos '+W+' sorteos';
+  const winTxt=W==='all'?(ui.per.hot==='all'?'en todo el histórico':'en '+perTxt(ui.per.hot)):'en los últimos '+W+' sorteos';
   let cold,coldVal;
   if(ui.coldMode==='gap'){cold=list.slice().sort((a,b)=>b.gap-a.gap||a.c-b.c).slice(0,10);}
   else{cold=list.slice().sort((a,b)=>a.c-b.c||b.gap-a.gap).slice(0,10);}
@@ -479,7 +480,7 @@ function secHotCold(g){
     const small=ui.coldMode==='gap'?'sorteos sin salir':'apariciones';
     return '<div class="row"><span class="rk">'+(i+1)+'</span>'+ball(it.n,{s:34,tip:'Número '+it.n+' · '+fmt(it.c)+' apariciones '+winTxt+' · '+ago(g,d,it.n)})
     +'<div class="bar"><i style="width:'+w+'%;background:linear-gradient(90deg,var(--blue),var(--muted))"></i></div><div class="val"><b>'+fmt(main)+'</b><small>'+small+'</small></div></div>';}).join('');
-  return '<section class="sec"><div class="sec-h"><h2>Calientes y fríos</h2>'+segHTML('hotw',[['all','Histórico'],['50','Últimos 50'],['100','Últimos 100']],W)+'</div>'
+  return '<section class="sec"><div class="sec-h"><h2>Calientes y fríos</h2>'+perSel('hot',g)+segHTML('hotw',[['all',ui.per.hot==='all'?'Histórico':'Todo el periodo'],['50','Últimos 50'],['100','Últimos 100']],W)+'</div>'
    +'<div class="grid g2"><div class="card"><div class="card-h"><div><h3>Calientes</h3><p class="sub">10 números con más apariciones '+winTxt+'</p></div></div><div class="rows">'+hotRows+'</div></div>'
    +'<div class="card"><div class="card-h"><div><h3>Fríos</h3><p class="sub">'+(ui.coldMode==='gap'?'10 números con más sorteos acumulados sin salir':'10 números con menos apariciones '+winTxt)+'</p></div>'
    +segHTML('coldmode',[['least','Menos apariciones'],['gap','Más tiempo sin salir']],ui.coldMode)+'</div><div class="rows">'+coldRows+'</div></div></div></section>';
@@ -492,8 +493,8 @@ function comboCard(d,k,title,sub,size){
    +'</div>';
 }
 function secCombos(g){
-  const d=data(g);
-  return '<section class="sec"><div class="sec-h"><h2>Combinaciones frecuentes</h2></div><div class="grid g3">'
+  const d=pdata(g,ui.per.combos);
+  return '<section class="sec"><div class="sec-h"><h2>Combinaciones frecuentes</h2>'+perSel('combos',g)+'</div><div class="grid g3">'
    +comboCard(d,2,'Duetos','Top 10 parejas',32)+comboCard(d,3,'Tríos','Top 10 tercias',30)+comboCard(d,4,'Cuartetos','Top 10 grupos de 4',28)
    +'</div><p class="note">Cuando hay empate en el número de veces, se ordena primero la combinación que salió más recientemente.</p></section>';
 }
@@ -516,11 +517,11 @@ function parityData(d){
   return out;
 }
 function secAnalytics(g){
-  const d=data(g),par=parityData(d);
+  const d=pdata(g,ui.per.pat),par=parityData(d);
   const rare=par.filter(p=>p.obs<0.03);
   const inZone=d.sums.filter(s=>s>=d.p10&&s<=d.p90).length/d.N;
   const alert=rare.length?'<div class="alert" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>Combinaciones poco probables:</b> '+rare.map(p=>p.label+' ('+pct(p.obs)+', '+fmt(p.count)+' sorteos)').join(', ')+'. Una selección con todos pares o todos impares se parece muy poco a lo que ha salido.</div></div>':'';
-  return '<section class="sec"><div class="sec-h"><h2>Patrones y probabilidad</h2></div><div class="grid g3">'
+  return '<section class="sec"><div class="sec-h"><h2>Patrones y probabilidad</h2>'+perSel('pat',g)+'</div><div class="grid g3">'
    // par/impar
    +'<div class="card"><div class="card-h"><div><h3>Par vs. impar</h3><p class="sub">Patrón de pares (P) e impares (I) en cada sorteo</p></div></div><div class="chartbox"><canvas id="cv-par" role="img" aria-label="Distribución par e impar, histórica y teórica"></canvas></div>'+alert
    +'<details><summary>Ver datos en tabla</summary><div class="tw"><table><thead><tr><th>Patrón</th><th class="r">Sorteos</th><th class="r">Histórico</th><th class="r">Teórico</th></tr></thead><tbody>'
@@ -543,8 +544,8 @@ function sumBins(d){
   return bins;
 }
 function heatHTML(g){
-  const d=data(g),W=ui.heatW,wf=winFreq(d,W),n=wf.n,exp=n*6/d.max,sd=Math.sqrt(exp*(1-6/d.max));
-  const winTxt=W==='all'?'todo el histórico':'los últimos '+W+' sorteos';
+  const d=pdata(g,ui.per.pat),W=ui.heatW,wf=winFreq(d,W),n=wf.n,exp=n*6/d.max,sd=Math.sqrt(exp*(1-6/d.max));
+  const winTxt=W==='all'?(ui.per.pat==='all'?'todo el histórico':'todo el periodo'):'los últimos '+W+' sorteos';
   let rows='',decs='';
   const nd=Math.ceil(d.max/10);
   for(let k=0;k<nd;k++){
@@ -582,7 +583,7 @@ function tok(n){return getComputedStyle(document.documentElement).getPropertyVal
 function drawCharts(g){
   charts.forEach(c=>c.destroy());charts=[];
   if(!window.Chart)return;
-  const d=data(g);
+  const d=pdata(g,ui.per.pat);
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   Chart.defaults.font.family="'Barlow',system-ui,sans-serif";Chart.defaults.font.size=12;
   Chart.defaults.color=tok('--fg-2');Chart.defaults.animation=reduce?false:{duration:450};
@@ -621,6 +622,9 @@ function rerenderSec(name){
   if(name==='hot'){const s=document.querySelectorAll('#panel > .sec');s[1].outerHTML=secHotCold(g);}
   if(name==='recent'){const s=document.querySelectorAll('#panel > .sec');s[3].outerHTML=secRecent(g);}
   if(name==='heat'){$('#heat-card').innerHTML=heatHTML(g);}
+  if(name==='top'){document.querySelectorAll('#panel > .sec')[0].outerHTML=secTop(g);}
+  if(name==='combos'){document.querySelectorAll('#panel > .sec')[2].outerHTML=secCombos(g);}
+  if(name==='pat'){document.querySelectorAll('#panel > .sec')[4].outerHTML=secAnalytics(g);drawCharts(g);}
 }
 
 /* ---------- Tooltip ---------- */
@@ -644,13 +648,13 @@ const calc={g:'melate',sel:new Set()};
 function calcShell(){
   const G=GAMES[calc.g];
   return '<div class="tabrow">'+ORDER.map(g=>'<button class="btn sm" data-act="calcgame" data-g="'+g+'" aria-pressed="'+(g===calc.g)+'" style="'+(g===calc.g?'border-color:'+GAMES[g].color+';box-shadow:0 0 0 1px '+GAMES[g].color:'')+'">'+GAMES[g].name+'</button>').join('')+'</div>'
-   +'<p class="muted" style="font-size:14px">Elige de 6 a 10 números del 1 al '+G.max+'. Se calcula con los datos del sorteo seleccionado.</p>'
+   +'<p class="muted" style="font-size:14px">Elige de 6 a 10 números del 1 al '+G.max+'. Se calcula con los datos del sorteo seleccionado.</p><div style="margin:8px 0">'+perSel('calc',calc.g)+'</div>'
    +'<div class="pickgrid" id="pickgrid"></div>'
    +'<div class="toolbar"><span class="count" id="calc-count"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="calcrandom">Elegir 6 al azar</button><button class="btn sm" data-act="calcclear">Limpiar</button></span></div>'
    +'<div id="calc-res"></div>';
 }
 function renderCalc(focusN){
-  const d=data(calc.g),G=GAMES[calc.g];
+  const d=pdata(calc.g,ui.per.calc),G=GAMES[calc.g];
   const grid=$('#pickgrid');
   grid.innerHTML=[...Array(G.max).keys()].map(i=>{const n=i+1,on=calc.sel.has(n);return '<button type="button" class="ball pick d'+Math.floor((n-1)/10)+(on?'':' off')+'" data-act="pick" data-n="'+n+'" aria-pressed="'+on+'" aria-label="Número '+n+'">'+n+'</button>';}).join('');
   const n=calc.sel.size;
@@ -978,14 +982,10 @@ function fitScore(d,sel){
   const S=sel.reduce((a,b)=>a+b,0),z=(S-d.sumMean)/d.sumSd,sSum=100*Math.exp(-z*z/2);
   return 0.35*sPar+0.40*sSum+0.25*sPri;
 }
-const STAR_SKIP=3; /* con la regla de repetidos activa, un boleto no usa números que salieron en los últimos 3 sorteos del mismo juego */
-const STAR_BIG_MIN=12,STAR_SMALL_MAX=37; /* restricciones de rango: "grandes" = del 12 en adelante; "chicos" = del 1 al 37 (se quitan del 38 en adelante) */
-const STAR={rep:true,big:false,small:false}; /* casillas del menú de variantes */
-const starTag=s=>(STAR.big||STAR.small)?' (del '+s.lo+' al '+s.hi+')':'';
-/* skipN = cuántos sorteos recientes se excluyen (0 = sin la regla); prev = boletos ya elegidos, con los que tampoco se comparten más de 3 números;
-   lo..hi = rango de números permitido */
-function starRun(g,skipN,prev,lo,hi){
-  const d=data(g);
+const STAR_SKIP=3; /* los boletos 1 a 3 no usan números que salieron en los últimos 3 sorteos del mismo juego; los boletos libres (4 a 6) sí pueden */
+/* skipN = cuántos sorteos recientes se excluyen (0 = boletos libres); prev = boletos ya elegidos, con los que tampoco se comparten más de 3 números */
+function starRun(g,skipN,prev){
+  const d=pdata(g,ui.per.star);
   const max=d.max,N=d.N,avgGap=max/6,W=Math.min(100,N),rec=winFreq(d,W),exA=N*6/max,exR=W*6/max;
   const all=[...Array(max).keys()].map(i=>i+1);
   const comp=new Array(max+1).fill(0),fa=new Array(max+1).fill(0),fr=new Array(max+1).fill(0);
@@ -1002,7 +1002,7 @@ function starRun(g,skipN,prev,lo,hi){
     comp[n]=0.45*fr[n]+0.30*2*pUp[n]+0.25*Math.min(2,gapOf(d,n)/avgGap);
   }
   const lastRows=skipN>0?d.rows.slice(-skipN):[],skip=new Set();lastRows.forEach(r=>r.n.forEach(x=>skip.add(x)));
-  const inR=n=>n>=lo&&n<=hi;let avail=all.filter(n=>!skip.has(n)&&inR(n));if(avail.length<6)avail=all.filter(inR);
+  let avail=all.filter(n=>!skip.has(n));if(avail.length<6)avail=all;
   const ranked=avail.slice().sort((a,b)=>comp[b]-comp[a]||a-b);
   const pc=Array.from({length:max+1},()=>new Uint16Array(max+1));
   d.rows.forEach(r=>{const a=r.n;for(let i=0;i<5;i++)for(let j=i+1;j<6;j++)pc[a[i]][a[j]]++;});
@@ -1047,59 +1047,39 @@ function starRun(g,skipN,prev,lo,hi){
     const labels=best.map(n=>hot.has(n)?'hot':(gapOf(d,n)>=avgGap*1.5?'due':'base'));
     const sum=best.reduce((a,b)=>a+b,0),ev=best.filter(x=>x%2===0).length,pr=best.filter(x=>d.prime[x]).length;
     const used=new Set(best.map(dec)).size;
-    return {nums:best,w:best.reduce((a,n)=>a+comp[n],0),labels,sum,ev,pr,used,nDec,score:fitScore(d,best),from:lastRows.map(r=>r.c),tier:tierUsed,pb:best.map(n=>pB[n]),pup:best.map(n=>pUp[n]),p0,pbAvg:best.reduce((a,n)=>a+pB[n],0)/6,pupAvg:best.reduce((a,n)=>a+pUp[n],0)/6};
+    return {nums:best,labels,sum,ev,pr,used,nDec,score:fitScore(d,best),from:lastRows.map(r=>r.c),tier:tierUsed,pb:best.map(n=>pB[n]),pup:best.map(n=>pUp[n]),p0,pbAvg:best.reduce((a,n)=>a+pB[n],0)/6,pupAvg:best.reduce((a,n)=>a+pUp[n],0)/6};
   });
 }
-function starCalc(g,rp,big,small){
-  const d=data(g),key=(rp?'1':'0')+(big?'1':'0')+(small?'1':'0');
-  d.starC=d.starC||{};if(d.starC[key])return d.starC[key];
-  /* Las casillas son restricciones que se combinan: grandes = del 12 en adelante, chicos = del 1 al 37, las dos = del 12 al 37 */
-  const lo=big?STAR_BIG_MIN:1,hi=small?Math.min(STAR_SMALL_MAX,d.max):d.max;
+function starPick(g){
+  const d=pdata(g,ui.per.star);if(d.star)return d.star;
+  const rest=starRun(g,STAR_SKIP,[]);                                   /* boletos 1 a 3: sin números de los últimos 3 sorteos */
+  const libres=starRun(g,0,rest.map(s=>s.nums));                        /* boletos 4 a 6: sin esa restricción y distintos de los anteriores */
   const rec=new Set();d.rows.slice(-STAR_SKIP).forEach(r=>r.n.forEach(x=>rec.add(x)));
-  return d.starC[key]=starRun(g,rp?STAR_SKIP:0,[],lo,hi).map(s=>Object.assign(s,{lo,hi,rep:s.nums.filter(n=>rec.has(n))}));
+  return d.star=rest.concat(libres.map(s=>Object.assign(s,{free:true}))).map(s=>Object.assign(s,{rep:s.nums.filter(n=>rec.has(n))}));
 }
-function starPick(g){return starCalc(g,STAR.rep,STAR.big,STAR.small);}
-/* Peso = suma de la calificación estadística (Laplace + Bayes + tiempo sin salir) de los 6 números de cada boleto; aquí se suman los 3 boletos de cada sorteo y los 4 sorteos */
-function starWeight(rp,big,small){let tot=0;const por={};ORDER.forEach(g=>{por[g]=starCalc(g,rp,big,small).reduce((a,s)=>a+s.w,0);tot+=por[g];});return {tot,por};}
 function starHTML(){
   const sp=[[6,18,0],[14,70,.6],[24,30,1.2],[33,82,.3],[46,22,1.6],[58,76,.9],[68,16,.4],[78,64,1.4],[88,28,.7],[94,80,1.1],[10,52,1.8],[84,48,.2]];
   const lab={hot:['Caliente','l-hot'],due:['Rezagado','l-due'],base:['Base','l-base']};
   const card=(g,t,k,s)=>{
-    const G=GAMES[g],d=data(g),next=d.rows[d.N-1].c+1;
+    const G=GAMES[g],d=pdata(g,ui.per.star),next=d.rows[d.N-1].c+1;
     const balls=s.nums.map((n,i)=>'<div class="tk-b" style="--i:'+i+'" title="Probabilidad bayesiana de salir: '+(s.pb[i]*100).toFixed(1)+'% (esperada '+(s.p0*100).toFixed(1)+'%)"><span class="ball d'+Math.floor((n-1)/10)+'">'+n+'</span><small class="'+lab[s.labels[i]][1]+'">'+lab[s.labels[i]][0]+'</small></div>').join('');
     const inZ=s.sum>=d.p10&&s.sum<=d.p90;
-    return '<article class="tk'+((STAR.big||STAR.small)?' var':'')+'" style="--acc:'+G.color+';--t:'+t+'"><div class="tk-top"><div class="tk-name"><span class="ico">'+ICONS[g]+'</span><h3>'+G.name+'</h3></div><span class="tk-no">Boleto '+(k+1)+((STAR.big||STAR.small)?' <span class="tk-var">'+s.lo+'–'+s.hi+'</span>':'')+' · Concurso #'+next+'</span></div>'
+    return '<article class="tk'+(s.free?' free':'')+'" style="--acc:'+G.color+';--t:'+t+'"><div class="tk-top"><div class="tk-name"><span class="ico">'+ICONS[g]+'</span><h3>'+G.name+'</h3></div><span class="tk-no">Boleto '+(k+1)+(s.free?' <span class="tk-free">Libre</span>':'')+' · Concurso #'+next+'</span></div>'
      +'<div class="tk-balls" aria-label="Números del boleto de '+G.name+': '+s.nums.join(', ')+'">'+balls+'</div><div class="tk-perf"></div>'
-     +'<div class="tk-stats"><div><small>Suma</small><b>'+s.sum+'</b></div><div><small>Pares / impares</small><b>'+s.ev+' / '+(6-s.ev)+'</b></div><div><small>Primos</small><b>'+s.pr+'</b></div><div><small>Decenas</small><b>'+s.used+' de '+s.nDec+'</b></div><div class="w"><small>Peso del boleto</small><b>'+s.w.toFixed(2)+'</b></div></div>'
+     +'<div class="tk-stats"><div><small>Suma</small><b>'+s.sum+'</b></div><div><small>Pares / impares</small><b>'+s.ev+' / '+(6-s.ev)+'</b></div><div><small>Primos</small><b>'+s.pr+'</b></div><div><small>Decenas</small><b>'+s.used+' de '+s.nDec+'</b></div></div>'
      +'<div class="tk-score"><span>Coincidencia</span><div class="tk-bar"><i style="width:'+Math.round(s.score)+'%"></i></div><b>'+Math.round(s.score)+'/100</b></div>'
      +'<p class="rnd-cap" style="margin-top:8px">Suma '+(inZ?'dentro':'fuera')+' de la zona caliente '+d.p10+'–'+d.p90+' · basado en '+fmt(d.N)+' sorteos</p>'
      +'<p class="rnd-cap" style="margin-top:4px">Laplace + Bayes: cada número tiene en promedio '+(s.pbAvg*100).toFixed(1)+'% de salir por sorteo (esperado '+(s.p0*100).toFixed(1)+'%) y '+Math.round(s.pupAvg*100)+'% de confianza de estar por encima de lo esperado</p>'
-     +'<p class="rnd-cap" style="margin-top:4px">'+(STAR.rep?'Sin repetir números de los concursos '+s.from.map(c=>'#'+c).join(', ').replace(/, ([^,]*)$/,' y $1'):'Sin la regla de números repetidos: '+(s.rep.length?'repite el '+s.rep.join(', ').replace(/, ([^,]*)$/,' y el $1')+' de los últimos 3 sorteos':'ninguno de sus números salió en los últimos 3 sorteos'))+'</p>'
-     +((STAR.big||STAR.small)?'<p class="rnd-cap" style="margin-top:4px">Restricción de rango: solo números del '+s.lo+' al '+s.hi+'</p>':'')
+     +'<p class="rnd-cap" style="margin-top:4px">'+(s.free?'Sin restricción de números repetidos: '+(s.rep.length?'repite el '+s.rep.join(', ').replace(/, ([^,]*)$/,' y el $1')+' de los últimos 3 sorteos':'ninguno de sus números salió en los últimos 3 sorteos'):'Sin repetir números de los concursos '+s.from.map(c=>'#'+c).join(', ').replace(/, ([^,]*)$/,' y $1'))+'</p>'
      +'<div class="tk-act"><button class="btn sm" data-act="starcopy" data-g="'+g+'" data-k="'+k+'">Copiar boleto</button><button class="btn sm" data-act="starcalc" data-g="'+g+'" data-k="'+k+'">Analizar en la calculadora</button></div></article>';
   };
-  const tix=ORDER.map((g,t)=>{const L=starPick(g);return '<section class="tk-game"><h3 class="tk-gh">'+GAMES[g].name+' · '+L.length+' boletos</h3><div class="tks">'+L.map((s,k)=>card(g,t,k,s)).join('')+'</div></section>';}).join('');
-  const chk=k=>STAR[k]?' checked':'';
-  const f1=x=>x.toFixed(1),W0=starWeight(false,false,false),WS=starWeight(STAR.rep,STAR.big,STAR.small);
-  const WV={rep:starWeight(true,false,false),big:starWeight(false,true,false),small:starWeight(false,false,true)};
-  const mejor=['rep','big','small'].reduce((a,k)=>WV[k].tot>WV[a].tot?k:a,'rep');
-  const tip=w=>ORDER.map(g=>GAMES[g].name+' '+f1(w.por[g])).join(' · ');
-  const opt=(k,titulo,pista)=>'<div class="opt"><label><input type="checkbox" data-act="staropt" data-k="'+k+'"'+chk(k)+'><span>'+titulo+'<small>'+pista+'</small></span></label>'
-   +'<span class="wp'+(mejor===k?' best':'')+'" title="Peso usando solo esta variante: '+tip(WV[k])+'">Peso<b>'+f1(WV[k].tot)+'</b></span></div>';
-  const opts='<div class="star-opts" role="group" aria-label="Variantes de los boletos"><b class="so-t">Variantes</b>'
-   +opt('rep','Regla de números repetidos','No usar los de los últimos 3 sorteos; desmárcala para quitarla')
-   +opt('big','Números grandes','Del '+STAR_BIG_MIN+' en adelante')
-   +opt('small','Números chicos','Del 1 al '+STAR_SMALL_MAX)
-   +'<div class="wsum"><div class="wsum-m"><small>Peso de tu selección</small><b>'+f1(WS.tot)+'</b></div><div class="wsum-g">'+ORDER.map(g=>'<span>'+GAMES[g].name+' <i>'+f1(WS.por[g])+'</i></span>').join('')+'</div><div class="wsum-r">Sin ninguna variante: <b>'+f1(W0.tot)+'</b></div></div>'
-   +'<p>El peso de cada variante se calcula con esa variante sola. A mayor peso, los números de los boletos tienen mejor calificación estadística; compáralo con tu selección para elegir la que más te convenga.</p>'
-   +'<p>Siempre son 3 boletos por sorteo. Puedes marcar una o varias casillas y combinarlas (grandes + chicos = del '+STAR_BIG_MIN+' al '+STAR_SMALL_MAX+'); cada vez que cambias una, los boletos se recalculan solo con las restricciones marcadas.</p></div>';
+  const tix=ORDER.map((g,t)=>'<section class="tk-game"><h3 class="tk-gh">'+GAMES[g].name+' · 6 boletos</h3><div class="tks">'+starPick(g).map((s,k)=>card(g,t,k,s)).join('')+'</div></section>').join('');
   return '<div class="star-h">'+sp.map(p=>'<i class="spk" style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+p[2]+'s"></i>').join('')
-   +'<h2>Boletos estrella</h2><p>Tres boletos de 6 números por sorteo, distintos entre sí (comparten como máximo 3 números), armados con los números de mejor ajuste estadístico para el próximo concurso. Con el menú de variantes puedes quitar la regla de números repetidos y limitar los números a grandes (del 12 en adelante) o chicos (hasta el 37), solos o combinados: los boletos se recalculan con lo que marques (en azul cuando hay límite de rango). Se recalcula solo cuando se agregan sorteos nuevos.</p></div>'
-   +opts
+   +'<h2>Boletos estrella</h2><p>Seis boletos de 6 números por sorteo, distintos entre sí (comparten como máximo 3 números), armados con los números de mejor ajuste estadístico para el próximo concurso. Los boletos 1 a 3 no repiten números de los últimos 3 sorteos; los boletos 4 a 6 (Libres, en azul) usan las mismas estadísticas sin esa restricción. Se recalcula solo cuando se agregan sorteos nuevos o cuando cambias el periodo (cada boleto indica en cuántos sorteos se basa).</p><div class="per-wrap">'+perSel('star')+'</div></div>'
    +'<div class="tk-games">'+tix+'</div>'
    +'<div class="star-foot"><div class="legend"><span><i style="background:#f5c04a"></i>Caliente: sale mucho en todo el histórico o en los últimos 100</span><span><i style="background:#7fb0ff"></i>Rezagado: lleva más de 1.5 veces su intervalo normal sin salir</span><span><i style="background:#93a0cf"></i>Base: completa el equilibrio</span></div>'
-   +'<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="starcopyall">Copiar los '+ORDER.reduce((a,g)=>a+starPick(g).length,0)+' boletos</button></div>'
-   +'<details><summary>Cómo se eligen los números</summary><p class="note" style="margin-top:8px">Cada número recibe una calificación con tres partes. 1) Regla de Laplace: se estima la probabilidad de que salga en un sorteo como (veces que salió + 1) ÷ (sorteos + 2), así ningún número queda en cero ni se sobrevalora por pocos datos. 2) Regla de Bayes: esa estimación se toma como creencia previa y se actualiza con lo ocurrido en los últimos 100 sorteos, lo que da una probabilidad posterior (45% de la calificación) y la confianza de que el número esté por encima de lo esperado (30%). 3) Tiempo sin salir frente a su intervalo normal (25%). Las parejas también se suavizan con Laplace. De los 18 mejores se prueban todas las combinaciones y gana la mejor que cumpla estas reglas: suma dentro del 70% central de los sorteos pasados, de 2 a 4 pares, de 1 a 3 primos, máximo 2 por decena, al menos 4 decenas distintas (3 en Melate Retro) y a lo más una pareja de números consecutivos. Con la casilla "Regla de números repetidos" marcada (así empieza), un boleto no puede llevar ningún número que haya salido en los 3 sorteos más recientes del mismo juego (cuentan solo los 6 principales); si la desmarcas, se quita esa regla y los boletos pueden repetir números recientes (en cada uno se indica cuáles repite). Las variantes limitan qué números pueden entrar: "Números grandes" usa solo del 12 en adelante, "Números chicos" solo del 1 al 37 (se quitan del 38 en adelante) y, si marcas las dos, solo del 12 al 37. Los 3 boletos de cada sorteo se recalculan con exactamente las restricciones marcadas. El Peso de un boleto es la suma de la calificación de sus 6 números (la misma que se usa para elegirlos); el del menú suma los 3 boletos de cada sorteo y los 4 sorteos, para comparar variantes. Si con un rango reducido no alcanzan a cumplirse todas las reglas anteriores, se usa una versión más flexible (de 1 a 5 pares, de 0 a 4 primos, hasta 3 por decena, al menos 3 decenas y suma dentro del 80% central). Los boletos de cada sorteo son las mejores combinaciones que cumplen todo lo anterior, con la condición de que compartan como máximo 3 números entre sí. A igualdad, se prefieren las parejas que más han salido juntas.</p></details>'
+   +'<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="starcopyall">Copiar los 24 boletos</button></div>'
+   +'<details><summary>Cómo se eligen los números</summary><p class="note" style="margin-top:8px">Cada número recibe una calificación con tres partes. 1) Regla de Laplace: se estima la probabilidad de que salga en un sorteo como (veces que salió + 1) ÷ (sorteos + 2), así ningún número queda en cero ni se sobrevalora por pocos datos. 2) Regla de Bayes: esa estimación se toma como creencia previa y se actualiza con lo ocurrido en los últimos 100 sorteos, lo que da una probabilidad posterior (45% de la calificación) y la confianza de que el número esté por encima de lo esperado (30%). 3) Tiempo sin salir frente a su intervalo normal (25%). Las parejas también se suavizan con Laplace. De los 18 mejores se prueban todas las combinaciones y gana la mejor que cumpla estas reglas: suma dentro del 70% central de los sorteos pasados, de 2 a 4 pares, de 1 a 3 primos, máximo 2 por decena, al menos 4 decenas distintas (3 en Melate Retro) y a lo más una pareja de números consecutivos. Los boletos 1 a 3 además no pueden llevar ningún número que haya salido en los 3 sorteos más recientes del mismo juego (cuentan solo los 6 principales). Los boletos 4 a 6 (Libres) usan exactamente las mismas reglas pero sin esa restricción, así que pueden repetir números recientes; en cada uno se indica cuáles repite. Los 6 boletos de cada sorteo son las mejores combinaciones que cumplen todo lo anterior, con la condición de que compartan como máximo 3 números entre sí. A igualdad, se prefieren las parejas que más han salido juntas.</p></details>'
    +'<p class="note" style="text-align:center">Esto describe cómo se han comportado los sorteos pasados. Todas las combinaciones tienen la misma probabilidad de salir; el boleto no aumenta la posibilidad de ganar.</p></div>';
 }
 
@@ -1128,9 +1108,8 @@ document.addEventListener('click',e=>{
   }
   else if(a==='import'){doImport();}
   else if(a==='openStar'){openModal('Boletos estrella',starHTML(),'star');}
-  else if(a==='staropt'){const k=t.dataset.k,mb=$('#modal-body'),y=mb.scrollTop;STAR[k]=!!t.checked;mb.innerHTML=starHTML();mb.scrollTop=y;const el=mb.querySelector('[data-k="'+k+'"]');if(el)el.focus({preventScroll:true});}
-  else if(a==='starcopy'){const g=t.dataset.g,st=starPick(g)[+t.dataset.k||0];copyText(GAMES[g].name+' #'+(data(g).rows[data(g).N-1].c+1)+' · Boleto '+((+t.dataset.k||0)+1)+starTag(st)+': '+st.nums.join(' - '));}
-  else if(a==='starcopyall'){copyText(ORDER.map(g=>starPick(g).map((s,k)=>GAMES[g].name+' #'+(data(g).rows[data(g).N-1].c+1)+' · Boleto '+(k+1)+starTag(s)+': '+s.nums.join(' - ')).join('\n')).join('\n'));}
+  else if(a==='starcopy'){const g=t.dataset.g,st=starPick(g)[+t.dataset.k||0];copyText(GAMES[g].name+' #'+(data(g).rows[data(g).N-1].c+1)+' · Boleto '+((+t.dataset.k||0)+1)+(st.free?' (libre)':'')+': '+st.nums.join(' - '));}
+  else if(a==='starcopyall'){copyText(ORDER.map(g=>starPick(g).map((s,k)=>GAMES[g].name+' #'+(data(g).rows[data(g).N-1].c+1)+' · Boleto '+(k+1)+(s.free?' (libre)':'')+': '+s.nums.join(' - ')).join('\n')).join('\n'));}
   else if(a==='starcalc'){const g=t.dataset.g;calc.g=g;calc.sel=new Set(starPick(g)[+t.dataset.k||0].nums);openModal('Calculadora de probabilidad',calcShell(),'calc');renderCalc();}
   else if(a==='openRandom'){ORDER.forEach(g=>{rnd.res[g]=rndGen(g);});openModal('Números al azar',randomHTML(),'rand');}
   else if(a==='rndall')rndAll();
@@ -1145,7 +1124,12 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='m-game'){lm.g=t.value;$('#modal-body').innerHTML=loadHTML();}
+  if(t.dataset&&t.dataset.per){const k=t.dataset.per;ui.per[k]=t.value==='all'?'all':+t.value;
+    if(k==='star')$('#modal-body').innerHTML=starHTML();
+    else if(k==='calc'){$('#modal-body').innerHTML=calcShell();renderCalc();}
+    else rerenderSec(k);
+    const el=document.querySelector('select[data-per="'+k+'"]');if(el)el.focus();}
+  else if(t.id==='m-game'){lm.g=t.value;$('#modal-body').innerHTML=loadHTML();}
   else if(t.id==='rnd-typ'){rnd.typ=t.checked;rndAll();}
   else if(t.id==='f-file'&&t.files&&t.files[0]){
     const f=t.files[0],forced=$('#f-game').value,rd=new FileReader(),msg=$('#f-msg'),prev=$('#f-prev');
